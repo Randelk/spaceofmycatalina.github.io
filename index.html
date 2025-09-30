@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para ti Catalina 💜</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin: 25px 0;
+      text-align: center;
+      color: #a855f7;
+    }
+
+    /* --- Carta romántica --- */
+    .carta-romantica {
+      max-width: 950px;
+      margin: 20px auto 40px;
+      padding: 35px;
+      border-radius: 18px;
+      background: rgba(30, 41, 59, 0.95);
+      font-family: 'Georgia', serif;
+      font-size: 1.2rem;
+      line-height: 1.9;
+      color: #f1f5f9;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+      text-align: justify;
+      word-wrap: break-word;
+    }
+
+    .carta-romantica h2 {
+      font-family: 'Brush Script MT', cursive;
+      font-size: 2.2rem;
+      color: #d946ef;
+      margin-bottom: 15px;
+    }
+
+    .carta-romantica strong {
+      color: #a855f7;
+      font-size: 1.3rem;
+    }
+
+    .firma {
+      margin-top: 20px;
+      font-family: 'Brush Script MT', cursive;
+      font-size: 1.5rem;
+      text-align: right;
+      color: #d946ef;
+    }
+
+    /* --- Estilo tarjetas --- */
+    .card {
+      background: #111827;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #a855f7;
+    }
+
+    .frase, .razon, .gustar {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      font-style: italic;
+      color: #ffffff;
+      word-wrap: break-word;
+    }
+
+    .contador {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-bottom: 15px;
+    }
+
+    /* --- Botones --- */
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #1f2937;
+      color: #e2e8f0;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #374151;
+      transform: scale(1.05);
+    }
+
+    .btn-purple {
+      background: #a855f7;
+      color: #fff;
+    }
+    .btn-purple:hover {
+      background: #9333ea;
+    }
+  </style>
+</head>
+<body>
+  <!-- Carta romántica -->
+  <div class="carta-romantica">
+    <h2>Querida Catalina:</h2>
+    <p>Sé que estamos pasando por un momento complicado, sé que a veces mis palabras no han estado a la altura de lo que mereces. Sé que te he hecho sentir insegura y eso me duele más que nada.</p>
+    <p>Pero Catalina, te amo. Tomé un tiempo para hacerte esta página, un rincón donde cada día tendrás una frase y una razón que te recuerde cuánto significas para mí.</p>
+    <p>Si alguna vez dudas de mi amor, aquí siempre encontrarás una prueba, no me cansaré de repetírtelo, incluso si me toma toda la vida 💀.</p>
+    <p>Quiero que esto sea más que un detalle pasajero, quiero que sea un recordatorio eterno de que jamás me rendiré en amarte.</p>
+    <p>Porque aunque no siempre sepa expresarlo, para mí eres y siempre serás LA PERSONA MÁS HERMOSA DEL MUNDO.</p>
+    <p>No me importa si te sientes imperfecta, yo amo cada parte de ti, tus sonrisas, tus enojos, tus silencios y hasta lo que tú llamas defectos. Yo los llamo razones para amarte más.</p>
+    <p>En este rincón web escribiré para ti, cada día, porque tú eres mi sueño, mi destino y mi vida.</p>
+    <div class="firma">Con amor eterno,<br>Deavid 💜</div>
+  </div>
+
+  <h1>Para ti Catalina 💜</h1>
+
+  <!-- Tarjeta Frase -->
+  <div class="card">
+    <h2>Frase del día</h2>
+    <p class="frase" id="frase"></p>
+    <p class="contador" id="contadorFrase"></p>
+    <div class="controls">
+      <button onclick="anterior('frase')">◀ Anterior</button>
+      <button onclick="siguiente('frase')">Siguiente ▶</button>
+      <button class="btn-purple" onclick="aleatorio('frase')">Frase Aleatoria</button>
+      <button onclick="copiar('frase')">Copiar</button>
+    </div>
+  </div>
+
+  <!-- Tarjeta Razón -->
+  <div class="card">
+    <h2>Razón por la que te amo</h2>
+    <p class="razon" id="razon"></p>
+    <p class="contador" id="contadorRazon"></p>
+    <div class="controls">
+      <button onclick="anterior('razon')">◀ Anterior</button>
+      <button onclick="siguiente('razon')">Siguiente ▶</button>
+      <button class="btn-purple" onclick="aleatorio('razon')">Razón Aleatoria</button>
+      <button onclick="copiar('razon')">Copiar</button>
+    </div>
+  </div>
+
+  <!-- Tarjeta Gustar -->
+  <div class="card">
+    <h2>Una cosa que me gusta de ti</h2>
+    <p class="gustar" id="gustar"></p>
+    <p class="contador" id="contadorGustar"></p>
+    <div class="controls">
+      <button onclick="anterior('gustar')">◀ Anterior</button>
+      <button onclick="siguiente('gustar')">Siguiente ▶</button>
+      <button class="btn-purple" onclick="aleatorio('gustar')">Aleatoria</button>
+      <button onclick="copiar('gustar')">Copiar</button>
+    </div>
+  </div>
+
+  <script>
+    const frases = [
+      "Eres más hermosa de lo que crees. Te amo.",
+      
+    ];
+
+    const razones = [
+      "Te amo porque en tus brazos siento que el mundo desaparece.",
+      
+    ];
+
+    const gustos = [
+      "Me gusta tu cuerpo.",
+      
+    ];
+
+    let indexFrase = 0, indexRazon = 0, indexGustar = 0;
+
+    const fraseEl = document.getElementById("frase");
+    const razonEl = document.getElementById("razon");
+    const gustarEl = document.getElementById("gustar");
+
+    const contadorFrase = document.getElementById("contadorFrase");
+    const contadorRazon = document.getElementById("contadorRazon");
+    const contadorGustar = document.getElementById("contadorGustar");
+
+    function mostrar() {
+      fraseEl.innerText = frases[indexFrase];
+      razonEl.innerText = razones[indexRazon];
+      gustarEl.innerText = gustos[indexGustar];
+
+      contadorFrase.innerText = `Frase ${indexFrase + 1} de ${frases.length}`;
+      contadorRazon.innerText = `Razón ${indexRazon + 1} de ${razones.length}`;
+      contadorGustar.innerText = `Gusto ${indexGustar + 1} de ${gustos.length}`;
+    }
+
+    function anterior(tipo) {
+      if (tipo === "frase") indexFrase = (indexFrase - 1 + frases.length) % frases.length;
+      else if (tipo === "razon") indexRazon = (indexRazon - 1 + razones.length) % razones.length;
+      else indexGustar = (indexGustar - 1 + gustos.length) % gustos.length;
+      mostrar();
+    }
+
+    function siguiente(tipo) {
+      if (tipo === "frase") indexFrase = (indexFrase + 1) % frases.length;
+      else if (tipo === "razon") indexRazon = (indexRazon + 1) % razones.length;
+      else indexGustar = (indexGustar + 1) % gustos.length;
+      mostrar();
+    }
+
+    function aleatorio(tipo) {
+      if (tipo === "frase") indexFrase = Math.floor(Math.random() * frases.length);
+      else if (tipo === "razon") indexRazon = Math.floor(Math.random() * razones.length);
+      else indexGustar = Math.floor(Math.random() * gustos.length);
+      mostrar();
+    }
+
+    function copiar(tipo) {
+      let texto = "";
+      if (tipo === "frase") texto = frases[indexFrase];
+      else if (tipo === "razon") texto = razones[indexRazon];
+      else texto = gustos[indexGustar];
+
+      navigator.clipboard.writeText(texto);
+      alert("Copiado: " + texto);
+    }
+
+    mostrar();
+  </script>
+
+  <!-- Texto adicional romántico -->
+  <div class="carta-romantica" style="margin-top:30px;">
+    <p>Amor, recuerda esto: no quiero rendirme contigo. Me juré a mí mismo que quiero una vida a tu lado. Y aunque no fue algo planeado, el destino quiso que te conociera a ti.</p>
+    <p>Con el tiempo que hemos compartido, cada instante me lo confirma: tú eres la mujer de mis sueños. Mis palabras y acciones quizá no siempre lo demuestren, pero no existe en este mundo alguien más majestuoso y hermoso que tú ante mis ojos.</p>
+    <p>Te amaré en esta vida y, si existe algo más después de la muerte, estoy seguro de que allí también te seguiré amando.</p>
+    <p>Cuando esta página quede terminada, será un rincón eterno en internet, así como mis sentimientos por ti jamás se borrarán. Ni el tiempo, ni la distancia, ni los errores podrán apagar lo que siento por ti.</p>
+    <p>Tú serás siempre la primera y la única mujer que me inspiró a crear algo como esto.</p>
+    <div class="firma">Te amo,<br>Deavid 💜</div>
+  </div>
+</body>
+</html>
